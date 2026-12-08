@@ -1,0 +1,30 @@
+final commands
+Router0
+R1>show ip interface brief
+R1>show ip protocols
+R1>show ip ospf neighbor
+R1>show ip route
+
+What the teacher should see:
+- Two OSPF neighbors in FULL state on R1.
+- OSPF routes marked with O.
+- Remote LAN networks learned dynamically.
+
+
+On PC0:
+CMD:
+ping 192.168.2.10
+ping 192.168.3.10
+
+ON PC1:
+CMD:
+ping 192.168.1.10
+ping 192.168.3.10
+
+Final proof: All three LANs communicate through OSPF without manually configuring static routes
+
+
+For Experiments 8 and 9, you can demonstrate this by showing the routing table:
+- OSPF: routes marked O.
+- RIP: routes marked R.
+

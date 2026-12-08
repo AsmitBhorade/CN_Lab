@@ -1,0 +1,36 @@
+What to show your teacher:
+1. Same three-router topology used in Experiment 8.
+2. IP addressing configured on all interfaces.
+3. RIP version 2 configured on all three routers.
+
+
+Important verification commands:
+ON ROUTER0
+
+R1>show ip interface brief
+R1>show ip protocols
+R1>show ip route
+
+ON ROUTER1 AND ROUTER2:
+R2>show ip route
+ AND
+R3>show ip route
+
+
+Demonstrate PC-to-PC communication:
+
+On PC0:
+ping 192.168.2.10
+ping 192.168.3.10
+
+
+On PC1:
+ping 192.168.1.10
+ping 192.168.3.10
+
+Final proof: All three LANs communicate using dynamically learned RIP routes.
+
+
+For Experiments 8 and 9, you can demonstrate this by showing the routing table:
+- OSPF: routes marked O.
+- RIP: routes marked R.

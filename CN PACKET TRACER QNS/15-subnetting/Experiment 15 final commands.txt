@@ -1,0 +1,36 @@
+What to show your teacher:
+1. Complete topology with one router, two switches and four PCs.
+2. Subnetting calculation on paper or in your practical record:
+Parameter	Value
+Original network	192.168.10.0/24
+New prefix	/26
+Subnet mask	255.255.255.192
+Number of subnets	4
+Usable hosts per subnet	62
+Block size	64
+
+3. Show PC IP configurations.
+
+
+4. Show router configuration:
+R1>show ip interface brief
+R1>show ip route
+
+
+What the teacher should see:
+C 192.168.10.0/26
+C 192.168.10.64/26
+
+Demonstrate communication:
+
+On PC0:
+ping 192.168.10.11
+ping 192.168.10.70
+ping 192.168.10.71
+
+
+On PC2:
+ping 192.168.10.10
+
+
+Final proof: PCs in the same subnet communicate through their switch, while PCs in different subnets communicate through the router.
