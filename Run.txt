@@ -1,0 +1,203 @@
+1. Compilation and execution commands
+Open the CN_Practicals folder in VS Code. For each experiment, open its folder in the terminal using cd.
+Experiment 1 – Line Encoding
+Folder: CN_Practicals (root)
+g++ "1-line-encoding.cpp" -o "1-line-encoding.exe"
+.\1-line-encoding.exe
+
+
+Experiment 3 – Hamming Code
+Folder: 3-hamming
+
+Terminal 1 – Server
+g++ hamming_server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ hamming_client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Experiment 4 – CRC
+Folder: 4-crc
+
+Terminal 1 – Server
+g++ crc_server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ crc_client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Experiment 5 – One-Bit ARQ
+Folder: 5-one-bit-arq
+
+Terminal 1 – Receiver
+g++ arq_receiver.cpp -o receiver.exe -lws2_32
+.\receiver.exe
+
+
+Terminal 2 – Sender
+g++ arq_sender.cpp -o sender.exe -lws2_32
+.\sender.exe
+
+
+Experiment 6 – Go-Back-N ARQ
+Folder: 6-go-back-arq
+
+Terminal 1 – Receiver
+g++ gbn_receiver.cpp -o receiver.exe -lws2_32
+.\receiver.exe
+
+
+Terminal 2 – Sender
+g++ gbn_sender.cpp -o sender.exe -lws2_32
+.\sender.exe
+
+
+Experiment 7 – Selective Repeat ARQ
+Folder: 7-sel-rep-arq
+
+Terminal 1 – Receiver
+g++ sr_receiver.cpp -o receiver.exe -lws2_32
+.\receiver.exe
+
+Terminal 1 – Sender
+g++ sr_sender.cpp -o sender.exe -std=c++11 -lws2_32
+.\sender.exe
+
+Experiment 10 – TCP Hello and File Transfer
+Folder: 10-tcp-hello-file
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Use the actual file path when the client asks for a file to transfer.
+Experiment 11 – TCP Calculator
+Folder: 11-tcp-calci
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Experiment 12 – TCP Audio and Video Transfer
+Folder: 12-tcp-audio-video
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Experiment 13 – UDP Audio and Video Transfer
+Folder: 13-udp-audio-video
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -lws2_32
+.\client.exe
+
+
+Experiment 17 – Packet Analyzer
+Folder: CN_Practicals (root)
+g++ "17-packet analyzer.cpp" -o "17-packet analyzer.exe"
+.\17-packet analyzer.exe
+
+
+Experiment 18 – TCP Multithreaded Chat
+Folder: 18-tcp-multithread
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -std=c++11 -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -std=c++11 -lws2_32
+.\client.exe
+
+
+Experiment 19 – UDP Multithreaded Chat
+Folder: 19-udp-multithread
+
+Terminal 1 – Server
+g++ server.cpp -o server.exe -std=c++11 -lws2_32
+.\server.exe
+
+
+Terminal 2 – Client
+g++ client.cpp -o client.exe -std=c++11 -lws2_32
+.\client.exe
+
+
+These multithreaded programs use Windows CreateThread() and do not require -pthread.
+
+2. Experiments that don't require C++ compilation
+Experiment	Practical
+2	Wired/wireless networks and networking commands
+8	Single-Area OSPFv2
+9	RIP routing
+14	Packet format analysis using Wireshark
+15	Subnetting using Packet Tracer
+16	DNS lookup — skipped as requested
+
+Experiment 17 has a C++ packet analyzer, so I've included its command above.
+3. Important execution rules
+Opening the correct folder
+
+In VS Code:
+1. Open the experiment folder.
+2. Select Terminal → New Terminal.
+3. Run the compilation command.
+4. Run the executable.
+
+For client-server programs:
+Terminal 1
+Start server first
+
+Keep the server running. Do not close this terminal.
+
+Terminal 2
+Start client second
+
+Connect to the server using the IP address and port expected by your program.
+
+Important: -lws2_32 is required for your Windows Winsock programs. Do not add -pthread to your multithreaded programs.
+
+
+Experiment	Program	Protocol	Port	Wireshark filter
+3	Hamming	TCP	5009	tcp.port == 5009
+4	CRC	TCP	5010	tcp.port == 5010
+5	One-Bit ARQ	UDP	5011	udp.port == 5011
+6	Go-Back-N	UDP	5012	udp.port == 5012
+7	Selective Repeat	UDP	5013	udp.port == 5013
+10	Hello/File Transfer	TCP	5014*	tcp.port == 5014
+11	Calculator	TCP	5015	tcp.port == 5015
+12	Audio/Video	TCP	5016	tcp.port == 5016
+13	File Transfer	UDP	5017	udp.port == 5017
+18	Multithreaded Chat	TCP	5018	tcp.port == 5018
+19	Multithreaded Chat	UDP	5019	udp.port == 5019
